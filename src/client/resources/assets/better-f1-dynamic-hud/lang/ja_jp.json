@@ -1,0 +1,13 @@
+{
+  "text.autoconfig.better-f1-dynamic-hud.title": "Better F1 ダイナミック HUD 設定",
+  "text.autoconfig.better-f1-dynamic-hud.option.stayTimeMs": "表示時間（ミリ秒）",
+  "text.autoconfig.better-f1-dynamic-hud.option.stayTimeMs.@Tooltip": "持ち物を切り替えてから HUD が表示され続ける時間（100-30000）。",
+  "text.autoconfig.better-f1-dynamic-hud.option.slideDistance": "スライド距離（ピクセル）",
+  "text.autoconfig.better-f1-dynamic-hud.option.slideDistance.@Tooltip": "HUD が通常位置より下から浮かび上がる距離（1-200）。",
+  "text.autoconfig.better-f1-dynamic-hud.option.showSpeed": "表示速度（ピクセル/秒）",
+  "text.autoconfig.better-f1-dynamic-hud.option.showSpeed.@Tooltip": "HUD が上へスライドする速さ（20-2000）。",
+  "text.autoconfig.better-f1-dynamic-hud.option.hideSpeed": "非表示速度（ピクセル/秒）",
+  "text.autoconfig.better-f1-dynamic-hud.option.hideSpeed.@Tooltip": "HUD が下へスライドする速さ（20-2000）。",
+  "modmenu.nameTranslation.better-f1-dynamic-hud": "Better F1 ダイナミック HUD",
+  "modmenu.descriptionTranslation.better-f1-dynamic-hud": "F1 を 3 つのモードに拡張します。第 3 のモードでは両手を表示したまま、ホットバーのアイテムを切り替えたときだけ HUD が浮かび上がり、自動的に沈んで消えます。"
+}

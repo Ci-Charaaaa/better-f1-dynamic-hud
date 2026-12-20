@@ -1,0 +1,13 @@
+{
+  "text.autoconfig.better-f1-dynamic-hud.title": "Better F1 动态 HUD 设置",
+  "text.autoconfig.better-f1-dynamic-hud.option.stayTimeMs": "停留时间（毫秒）",
+  "text.autoconfig.better-f1-dynamic-hud.option.stayTimeMs.@Tooltip": "切换手持物品后 HUD 保持显示的时间（100-30000）。",
+  "text.autoconfig.better-f1-dynamic-hud.option.slideDistance": "滑动距离（像素）",
+  "text.autoconfig.better-f1-dynamic-hud.option.slideDistance.@Tooltip": "HUD 从正常位置下方多远处开始上浮（1-200）。",
+  "text.autoconfig.better-f1-dynamic-hud.option.showSpeed": "上浮速度（像素/秒）",
+  "text.autoconfig.better-f1-dynamic-hud.option.showSpeed.@Tooltip": "HUD 出现时向上滑动的速度（20-2000）。",
+  "text.autoconfig.better-f1-dynamic-hud.option.hideSpeed": "下浮速度（像素/秒）",
+  "text.autoconfig.better-f1-dynamic-hud.option.hideSpeed.@Tooltip": "HUD 消失时向下滑动的速度（20-2000）。",
+  "modmenu.nameTranslation.better-f1-dynamic-hud": "Better F1 动态 HUD",
+  "modmenu.descriptionTranslation.better-f1-dynamic-hud": "把 F1 变成三种模式。第三模式保留双手，切换快捷栏物品后浮现 HUD，随后自动下沉消失。"
+}

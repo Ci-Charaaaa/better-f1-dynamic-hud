@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "better-f1-dynamic-hud",
+	"version": "${version}",
+	"name": "better F1-Dynamic HUD",
+	"description": "Turns F1 into three modes. The third mode keeps your hands visible and reveals the HUD after you switch hotbar items.",
+	"authors": [
+		"chara"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/better-f1-dynamic-hud/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.chara.client.BetterF1DynamicHUDClient"
+		],
+		"modmenu": [
+			"com.chara.client.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "better-f1-dynamic-hud.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"cloth-config": ">=26.4.162"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

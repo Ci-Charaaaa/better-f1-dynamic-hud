@@ -1,0 +1,12 @@
+{
+  "text.autoconfig.better-f1-dynamic-hud.title": "Better F1-Dynamic HUD Settings",
+  "text.autoconfig.better-f1-dynamic-hud.option.stayTimeMs": "Stay Time (ms)",
+  "text.autoconfig.better-f1-dynamic-hud.option.stayTimeMs.@Tooltip": "How long the HUD stays after switching held item (100-30000).",
+  "text.autoconfig.better-f1-dynamic-hud.option.slideDistance": "Slide Distance (px)",
+  "text.autoconfig.better-f1-dynamic-hud.option.slideDistance.@Tooltip": "Distance below its normal position where the HUD starts (1-200).",
+  "text.autoconfig.better-f1-dynamic-hud.option.showSpeed": "Show Speed (px/s)",
+  "text.autoconfig.better-f1-dynamic-hud.option.showSpeed.@Tooltip": "Speed of the HUD sliding up (20-2000).",
+  "text.autoconfig.better-f1-dynamic-hud.option.hideSpeed": "Hide Speed (px/s)",
+  "text.autoconfig.better-f1-dynamic-hud.option.hideSpeed.@Tooltip": "Speed of the HUD sliding down (20-2000).",
+  "modmenu.descriptionTranslation.better-f1-dynamic-hud": "Turns F1 into three modes. The third mode keeps your hands visible and reveals the HUD after you switch hotbar items."
+}

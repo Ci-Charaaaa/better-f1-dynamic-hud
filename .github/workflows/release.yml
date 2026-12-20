@@ -1,0 +1,93 @@
+# 推送版本 tag 时构建并发布 GitHub Release。
+#
+# Tag 格式：beta-<模组版本>-<Minecraft 版本>，例如 beta-1.0.0-26.4
+# 每个 tag 指向对应分支的提交，本次发布产物为该提交构建出的 jar。
+#
+# 不带 Minecraft 后缀的旧式 tag（如 v1.0.0）也能工作。
+
+name: release
+
+on:
+  push:
+    tags:
+      - 'beta-*'
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      # gradle.properties 里的 org.gradle.java.home 是 Windows 本机路径，Linux 上删掉后改用 JAVA_HOME（JDK 25）
+      - name: drop windows-only java home
+        run: sed -i '/^org\.gradle\.java\.home=/d' gradle.properties
+      - name: build
+        run: ./gradlew build --no-daemon
+      - name: publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          TAG="${GITHUB_REF_NAME}"
+          REST="${TAG#beta-}"
+          REST="${REST#v}"
+          if printf '%s' "$REST" | grep -q -- '-'; then
+            MC_TAG="${REST##*-}"
+            VER="${REST%-*}"
+          else
+            MC_TAG=""
+            VER="$REST"
+          fi
+
+          JAR=$(ls build/libs/*.jar | grep -v -- '-sources.jar' | head -n 1)
+          if [ -z "$JAR" ]; then
+            echo "no jar produced under build/libs"
+            exit 1
+          fi
+          JAR_NAME=$(basename "$JAR")
+
+          MC=$(printf '%s' "$JAR_NAME" | sed -nE 's/^better-f1-dynamic-hud-([0-9]+(\.[0-9]+)*)-.*/\1/p')
+          if [ -z "$MC" ]; then
+            MC="$MC_TAG"
+          fi
+
+          if [ -n "$MC" ]; then
+            TITLE="v${VER}-beta ${MC}"
+            TARGET="Minecraft ${MC}"
+          else
+            TITLE="v${VER}-beta"
+            TARGET="Minecraft（未标注）"
+          fi
+
+          # 发布说明默认取本次 tag 所指提交的提交信息
+          COMMIT_MSG=$(git log -1 --pretty=%B | sed -e 's/[[:space:]]*$//')
+          if [ -z "$COMMIT_MSG" ]; then
+            COMMIT_MSG="(no commit message)"
+          fi
+
+          NOTES=$(printf '%s\n\n---\n\n适用版本：%s\n\n文件：%s\n' "$COMMIT_MSG" "$TARGET" "$JAR_NAME")
+
+          # 同一 tag 重复发布时替换既有资产，而不是失败退出
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists, replacing assets"
+            gh release upload "$TAG" "$JAR" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --draft=false
+          else
+            gh release create "$TAG" "$JAR" --title "$TITLE" --notes "$NOTES"
+          fi
