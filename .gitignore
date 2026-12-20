@@ -43,3 +43,7 @@ replay_*.log
 
 .workbuddy/
 
+# 本地文档 / 发布文案（不提交到仓库）
+
+MODRINTH.md
+
