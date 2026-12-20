@@ -53,7 +53,7 @@
 ./gradlew build
 ```
 
-产物：`build/libs/better-f1-dynamic-hud-1.0.0.jar`。
+产物：`build/libs/better-f1-dynamic-hud-26.4-beta-1.0.1.jar`。
 
 开发预览：`./gradlew runClient`（`gradle.properties` 中已配置本机 JDK 25 路径，换机器时改 `org.gradle.java.home`）。
 
@@ -61,7 +61,7 @@
 
 - `HudMixin`
   - 拦截 `Hud.toggle()`（原版 F1 的调用点），改为三态循环，并只在“隐藏 HUD 与双手”模式下把 `isHidden` 置为 `true`。
-  - 在智能模式下拦截 `Hud.extractRenderState`：隐藏阶段取消 HUD 绘制但保持 `GuiRenderState.isHudHidden = false`，这样第一人称双手仍然渲染；显示阶段从准星开始给 HUD 的 `pose` 加上纵向偏移并渲染。暗角、传送门、反胃、望远镜等全屏镜头特效（`extractCameraOverlays`）不参与平移，避免全屏纹理边缘露出淡色弧线/色差。
+  - 智能模式不再取消整个 `Hud.extractRenderState`，而是只用 `@WrapOperation` 包装每个 HUD 元素的绘制调用：隐藏阶段跳过这些元素，显示阶段给它们加上纵向偏移；暗角、细雪冰霜、传送门、反胃、望远镜等镜头特效（`extractCameraOverlays`）和睡觉遮罩始终按原版固定绘制，既不会消失，也不会跟着 HUD 平移（避免全屏纹理边缘露出淡色弧线/色差）。
   - 隐藏阶段同时抑制 F3 调试覆盖层。
 - `MinecraftMixin`：客户端 tick 末尾轮询 `Inventory.getSelectedSlot()`，槽位变化（滚轮或 1-9 等）即触发浮现并刷新停留计时。
 - `HudModeManager`：三态状态机与滑动动画（按真实帧间隔推进，因此速度单位是像素/秒，不受帧率影响）。
