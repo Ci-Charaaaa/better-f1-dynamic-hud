@@ -67,3 +67,7 @@
 - `HudModeManager`：三态状态机与滑动动画（按真实帧间隔推进，因此速度单位是像素/秒，不受帧率影响）。
 - `HudConfig` + Cloth Config AutoConfig：读写 `config/better-f1-dynamic-hud.json`。
 - `ModMenuIntegration`：仅在装有 Mod Menu 时加载，提供配置界面入口。
+
+## 协议
+
+本项目基于 [Apache License 2.0](LICENSE) 开源。
