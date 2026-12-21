@@ -70,4 +70,4 @@
 
 ## 协议
 
-本项目基于 [Apache License 2.0](LICENSE) 开源。
+本项目采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE) 源码可用许可（SPDX：`LicenseRef-MITNC-1.0`，非 OSI 开源协议）。
